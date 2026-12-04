@@ -12,20 +12,42 @@
 .share-card .slogan{font-size:clamp(13px,4.3cqw,17px);font-weight:700;margin-bottom:2.6cqw}
 .share-card .contrast{font-size:clamp(10px,3.35cqw,13px);line-height:1.65}
 .share-card .contrast p{margin:1.3cqw 0}
-.share-card .stats{margin-top:auto;padding-top:2.5cqw}
+.card-jobs{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(8px,3cqw,13px);margin-top:auto;margin-bottom:2.6cqw;padding:clamp(7px,2.6cqw,11px);background:#c4d3b512;border:1px solid #c4d3b52e;border-radius:12px}
+.jobs-avatar{width:clamp(36px,13cqw,52px);aspect-ratio:1;position:relative;overflow:hidden;border-radius:50%;background:#354e40;box-shadow:0 0 0 1px #c4d3b548}
+.jobs-avatar img{position:absolute;max-width:none;height:auto}
+.jobs-label{margin:0 0 3px;color:#c4d3b5;font-size:clamp(9px,2.7cqw,11px);line-height:1.3}
+.jobs-picks{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0;padding:0;list-style:none;color:#f7f5e9;font-size:clamp(10px,3.3cqw,14px);line-height:1.35;font-weight:700}
+.jobs-picks li+li{border-left:1px solid #c4d3b548;padding-left:7px}
+.share-card .stats{margin-top:0;padding-top:2.5cqw}
 .card-disclaimer{font-size:clamp(8px,2.7cqw,11px);color:#c4d3b5;margin:2.5cqw 0 0}
+@container(max-width:275px){
+  .card-identity{grid-template-columns:minmax(0,1fr) 38%;margin:2cqw 0}
+  .card-jobs{padding:6px}
+  .share-card .stats{padding-top:1.7cqw}
+  .share-card .stat strong{font-size:22px;line-height:1.12}
+  .card-disclaimer{margin-top:1.6cqw}
+}
 </style></head><body>
 <main class="shell"><header class="brand">CAREER / NOTES <em>个人职业探索 · 01</em></header>
 <div class="badge">非专业测评 · 仅供娱乐参考</div>
 <section id="start"><div class="eyebrow">A SMALL TEST, A DEEPER LOOK</div><h1>你适合做什么职业？<span>15题深度报告</span></h1><p class="lead">从日常里的 15 个选择，看看你的工作风格，找到值得尝试的下一步。</p><p class="fine">本测评借鉴霍兰德职业兴趣理论（RIASEC）与大五人格模型（Big Five），题目与计分均为原创编写；职业推荐参考美国劳工部公开的 O*NET 职业兴趣模型。结果仅供娱乐参考，非专业心理测评。</p><div class="art" aria-hidden="true"><div class="orb"></div><span class="tag t1">逻辑 / 连接</span><span class="tag t2">创造 / 秩序</span><span class="tag t3">还有，探索的勇气。</span></div><div class="meta"><span>15 道日常情境题</span><span>约 3 分钟</span><span>8 页 PDF</span></div><button id="startBtn" class="primary">开始探索 →</button><p class="fine">没有标准答案，按你通常的第一反应选择即可。<br>答题在本机完成，刷新页面会清空本次作答。</p></section>
 <section id="quiz" hidden aria-labelledby="question"><div class="progress-meta"><span id="progressText"></span><span>选择后自动进入下一题</span></div><div class="track" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuenow="0"><div id="progress"></div></div><div id="questionNo" class="question-no"></div><h2 id="question" tabindex="-1"></h2><div id="options" class="options"></div><button id="backBtn" class="back">← 上一题</button></section>
 <section id="finished" hidden><div class="eyebrow">YOUR CAREER NOTES</div><h2>你的报告已生成</h2><p class="lead">把这份工作风格笔记留给未来的自己。</p><button id="reopenBtn" class="primary">查看我的报告</button></section></main>
-<dialog id="resultModal" aria-labelledby="resultName"><div class="sheet"><div class="handle"></div><div class="sheet-head"><div class="badge">非专业测评 · 仅供娱乐参考</div><button class="close" id="closeBtn" aria-label="收起报告">×</button></div><article class="share-card" id="shareCard"><div class="card-kicker">MY CAREER PORTRAIT / 职业画像</div><div class="card-identity"><div><div class="code" id="resultCode"></div><h2 class="type-name" id="resultName"></h2></div><img class="card-character" id="resultCharacter" alt="" width="600" height="600"></div><div id="resultSlogan" class="slogan"></div><div class="contrast"><p id="resultOuter"></p><p id="resultInner"></p></div><div class="stats"><div class="stat"><strong id="match"></strong><small>匹配度</small></div><div class="stat"><strong id="concentration"></strong><small>倾向集中度</small></div></div><p class="card-disclaimer">非专业测评，仅供娱乐参考</p></article><div id="dualNote" class="dual" hidden></div><div class="copy-box"><p id="shareCopy"></p><button id="copyBtn">复制分享文案</button><span id="copyStatus" role="status" class="fine"></span></div><button id="downloadBtn" class="primary download">下载 PDF 报告 · 8 页</button><button id="saveShareBtn" class="secondary">保存结果分享图（小红书配图）</button><div id="status" role="status"></div><div class="fine">倾向集中度为最高维得分占其可达上限的比例。匹配度为本测试展示指标。</div><h2 class="report-title">你的职业深度报告</h2><p id="resultDesc" class="lead"></p><section class="report-section"><div class="eyebrow">01 / FIVE DIMENSIONS</div><h3>五维工作倾向</h3><div id="bars"></div><p class="fine">条形和主类型均按各维得分占其可达上限的比例计算。</p></section><section class="report-section"><h3>优势</h3><ul id="pros"></ul></section><section class="report-section"><h3>盲点提醒</h3><ul id="cons"></ul></section><section class="report-section"><h3>适配职业 Top 5</h3><ol id="jobs"></ol></section><section class="report-section"><h3>90 天行动计划</h3><ul id="plan"></ul></section><div class="actions"><button id="restartBtn" class="secondary">再测一次</button></div><p class="fine">非专业测评，仅供娱乐参考，不构成职业指导承诺，不保证就业/薪资。</p></div></dialog>
+<dialog id="resultModal" aria-labelledby="resultName"><div class="sheet"><div class="handle"></div><div class="sheet-head"><div class="badge">非专业测评 · 仅供娱乐参考</div><button class="close" id="closeBtn" aria-label="收起报告">×</button></div><article class="share-card" id="shareCard"><div class="card-kicker">MY CAREER PORTRAIT / 职业画像</div><div class="card-identity"><div><div class="code" id="resultCode"></div><h2 class="type-name" id="resultName"></h2></div><img class="card-character" id="resultCharacter" alt="" width="600" height="600"></div><div id="resultSlogan" class="slogan"></div><div class="contrast"><p id="resultOuter"></p><p id="resultInner"></p></div><section class="card-jobs" aria-labelledby="cardJobsLabel"><div class="jobs-avatar"><img id="jobsAvatar" alt="" width="600" height="600"></div><div><h3 class="jobs-label" id="cardJobsLabel">适合的职业方向</h3><ul class="jobs-picks" id="shareJobs"></ul></div></section><div class="stats"><div class="stat"><strong id="match"></strong><small>匹配度</small></div><div class="stat"><strong id="concentration"></strong><small>倾向集中度</small></div></div><p class="card-disclaimer">非专业测评，仅供娱乐参考</p></article><div id="dualNote" class="dual" hidden></div><div class="copy-box"><p id="shareCopy"></p><button id="copyBtn">复制分享文案</button><span id="copyStatus" role="status" class="fine"></span></div><button id="downloadBtn" class="primary download">下载 PDF 报告 · 8 页</button><button id="saveShareBtn" class="secondary">保存结果分享图（小红书配图）</button><div id="status" role="status"></div><div class="fine">倾向集中度为最高维得分占其可达上限的比例。匹配度为本测试展示指标。</div><h2 class="report-title">你的职业深度报告</h2><p id="resultDesc" class="lead"></p><section class="report-section"><div class="eyebrow">01 / FIVE DIMENSIONS</div><h3>五维工作倾向</h3><div id="bars"></div><p class="fine">条形和主类型均按各维得分占其可达上限的比例计算。</p></section><section class="report-section"><h3>优势</h3><ul id="pros"></ul></section><section class="report-section"><h3>盲点提醒</h3><ul id="cons"></ul></section><section class="report-section"><h3>适配职业 Top 5</h3><ol id="jobs"></ol></section><section class="report-section"><h3>90 天行动计划</h3><ul id="plan"></ul></section><div class="actions"><button id="restartBtn" class="secondary">再测一次</button></div><p class="fine">非专业测评，仅供娱乐参考，不构成职业指导承诺，不保证就业/薪资。</p></div></dialog>
 <script id="test-data" type="application/json">{"questions":[{"text":"周五晚上 9 点，刚加完班到家，手机弹出明天要交的方案还没写，你会？","options":[{"text":"先列个提纲再睡","points":{"L":2}},{"text":"发消息问同事怎么写","points":{"S":2}},{"text":"先发一版核心想法给需求方对齐，边确认边快速推进","points":{"X":2}},{"text":"打开文档，边写边改","points":{"C":2}}]},{"text":"领导在群里 @你，让你下午 3 点前给个数据，你手头还有别的事，你会？","options":[{"text":"先梳理两件事的依赖，判断哪项先做能减少返工","points":{"L":2}},{"text":"先和领导确认谁要用这组数据、最想解决什么问题","points":{"S":2}},{"text":"按优先级排好时间表，先交数据再补回手头进度","points":{"E":2}},{"text":"顺手把数据做成一页可视化图表，让领导一眼看懂重点","points":{"C":2}}]},{"text":"临时被拉进一个完全不熟悉的跨部门新项目，你会？","options":[{"text":"先把项目背景、目标和关键指标梳理清楚再表态","points":{"L":2}},{"text":"先找几位核心成员聊一聊，摸清大家各自的诉求","points":{"S":2}},{"text":"兴奋接下，正好借机接触新业务拓展人脉","points":{"X":2}},{"text":"先确认分工清单、排期和自己的交付边界","points":{"E":2}}]},{"text":"同事让你帮忙看个表格，里面全是错，你会？","options":[{"text":"帮他改好再发","points":{"E":2}},{"text":"直接标出来发回去","points":{"L":2}},{"text":"拿几行数据试一套新的校验办法，看能不能揪出同类错误","points":{"X":2}},{"text":"顺手帮他找个新工具或换种展示方式，让这事以后省一半力","points":{"C":2}}]},{"text":"看到一个新工具，同事都在用，你会？","options":[{"text":"问问别人用着怎么样","points":{"S":2}},{"text":"下下来先玩玩再说","points":{"X":2}},{"text":"先研究它怎么实现的","points":{"L":2}},{"text":"看看能不能让现在的工作变轻松","points":{"E":2}}]},{"text":"工作中遇到一个完全不会的问题，你会？","options":[{"text":"直接问懂的人","points":{"S":2}},{"text":"先自己查 30 分钟，查不到再问人","points":{"L":2}},{"text":"把资料里的解法画成示意图，换个表达方式找灵感","points":{"C":2}},{"text":"先动手试，错了再改","points":{"X":2}}]},{"text":"开会时你的想法被否了，你会？","options":[{"text":"先做个小试点拿到反馈，再带着结果争取一次","points":{"X":2}},{"text":"回去改一版再提","points":{"C":2}},{"text":"会后私下再聊","points":{"S":2}},{"text":"算了，按领导说的做","points":{"E":2}}]},{"text":"连续加班三天，第四天早上闹钟响了，你会？","options":[{"text":"起来洗把脸就去","points":{"E":2}},{"text":"找领导聊能不能把这摊低效加班重做流程，换种干法","points":{"X":2}},{"text":"换个咖啡馆或新工作环境，找点新鲜感把状态拉回来","points":{"C":2}},{"text":"找团队伙伴通个气，看看哪些任务可以互助分担","points":{"S":2}}]},{"text":"朋友让你帮忙想个生日惊喜，你会？","options":[{"text":"问问他对象喜欢什么","points":{"S":2}},{"text":"列出预算、时间线和采买清单，按部就班落地不出错","points":{"E":2}},{"text":"直接想个出其不意的点子","points":{"C":2}},{"text":"先比较几种方案的预算、场地和可行性，再让他选","points":{"L":2}}]},{"text":"手头项目快做完了，突然发现有个细节错了，改要 2 小时，不改没人发现，你会？","options":[{"text":"立刻按清单复核并改完，确保零瑕疵交付","points":{"E":2}},{"text":"换一种表达方式，把正确的细节直接呈现出来","points":{"C":2}},{"text":"先评估这个细节对核心结论有多大影响，再决定改到哪一步","points":{"L":2}},{"text":"先交核心版给对方看方向，同时说明细节稍后迭代","points":{"X":2}}]},{"text":"让你在 100 人面前讲 5 分钟，你会？","options":[{"text":"列个提纲现场发挥","points":{"C":2}},{"text":"提前写好稿背下来","points":{"E":2}},{"text":"找个人一起讲，分担压力","points":{"S":2}},{"text":"把这 5 分钟当露脸机会，临时加个互动环节拉满场子","points":{"X":2}}]},{"text":"公司突然批了一笔 5 万元团队预算，让你牵头花在刀刃上，你第一反应是？","options":[{"text":"做个让人眼前一亮的品牌/内容出圈企划","points":{"C":2}},{"text":"划出一小笔预算，先试一个没做过的方案，再看要不要追加","points":{"X":2}},{"text":"先拉数据复盘过去哪项投入产出比最高","points":{"L":2}},{"text":"先找一线同事聊聊大家最卡壳的痛点在哪","points":{"S":2}}]},{"text":"团队里有个活没人想干，领导看向你，你会？","options":[{"text":"主动接过来，但谈好允许自己用新方法试水并算作主绩","points":{"X":2}},{"text":"问问能不能换个方式做","points":{"C":2}},{"text":"接下来，干完再说","points":{"E":2}},{"text":"先弄清这活卡在哪里，把最难的一步拆开再接","points":{"L":2}}]},{"text":"刷到一个很火的副业，有人说月入过万，你会？","options":[{"text":"先试试，亏了就当交学费","points":{"X":2}},{"text":"先查查是不是割韭菜","points":{"L":2}},{"text":"先算清时间成本和现有工作的冲突，不打乱主业节奏再决定","points":{"E":2}},{"text":"问问做过的人","points":{"S":2}}]},{"text":"临睡前回想今天，你最常想的是？","options":[{"text":"今天有没有做出点有意思的东西","points":{"C":2}},{"text":"今天终于把清单清完了","points":{"E":2}},{"text":"今天跟谁聊得开心","points":{"S":2}},{"text":"今天哪个问题背后的规律终于想通了","points":{"L":2}}]}],"types":{"L":{"name":"逻辑建造者","code":"LGC","slogan":"表面靠谱，内心是个解题狂","outer":"别人眼中的你：靠谱、冷静、从不掉链子","inner":"只有你知道：你脑子里一直在拆问题，停不下来","desc":"你靠逻辑和系统取胜，适合把复杂问题拆解成可执行的步骤。","pros":["拆解能力强，遇到难题不慌","学习新技能快，愿意钻研","做事有条理，结果可预期"],"cons":["容易想太多，行动偏慢","对模糊、没标准答案的事耐心不足"],"jobs":["数据分析 / 程序开发","产品技术、Excel 自动化","工程师、科研助理","商业分析、数据策略","项目技术负责人"],"plan":["30天：每天 1 小时练一个硬技能，输出 1 个作品","60天：用作品去投 3 个相关岗位 / 接 1 个小单","90天：复盘一次，定下主攻方向，砍掉分散项"]},"S":{"name":"温暖连接者","code":"WRM","slogan":"表面好脾气，内心有台情绪雷达","outer":"别人眼中的你：好相处、有耐心、值得信任","inner":"只有你知道：你靠共情续命，也靠独处回血","desc":"你靠人和信任取胜，适合需要沟通、协调、服务人的工作。","pros":["共情力强，能听懂别人没说出口的需求","擅长协调，让团队不散","服务意识好，复购和口碑容易起来"],"cons":["容易心软，不好意思拒绝","情绪消耗大，需要独处回血"],"jobs":["教育培训/职业咨询","HRBP/组织发展","客户成功/社群运营","公关媒介/活动统筹","体验研究/用户访谈"],"plan":["30天：每天主动和 1 个人深度聊，记下需求","60天：把你的服务写成 1 页介绍，发 3 次","90天：接 1 个付费咨询 / 小项目，验证需求"]},"C":{"name":"灵感创造者","code":"CRT","slogan":"表面爱玩梗，内心在憋大招","outer":"别人眼中的你：脑洞大、点子多、有意思","inner":"只有你知道：你不是三分钟热度，你是在等一个值得 all in 的想法","desc":"你靠想法和表达取胜，适合需要新鲜感和作品的工作。","pros":["脑洞大，点子多","表达欲强，作品容易被记住","对美和故事敏感"],"cons":["容易三分钟热度，落地偏弱","不喜欢重复和流程"],"jobs":["设计 / 内容 / 编剧","自媒体、策划","插画、短视频","品牌、广告创意","游戏策划、交互设计"],"plan":["30天：每天产出 1 个小作品，发出来","60天：选 1 个方向连更 30 天，看数据","90天：把最好的 3 个作品做成作品集去谈合作"]},"E":{"name":"稳健执行者","code":"STB","slogan":"表面不声不响，内心自带进度条","outer":"别人眼中的你：靠谱、细心、从不出错","inner":"只有你知道：你不是不敢想，你是想把每一步都做对","desc":"你靠可靠和秩序取胜，适合需要稳定交付的工作。","pros":["细心耐心，出错少","执行力强，说到做到","擅长把混乱变成流程"],"cons":["对变化适应偏慢","容易只做执行，不敢提想法"],"jobs":["财务 / 行政 / 项目管理","流程执行、质检","供应链、采购","法务助理、合规","资料归档、数据录入管理"],"plan":["30天：把你现在的工作流程写成清单，优化 1 处","60天：主动接 1 个跨部门小项目","90天：用流程优化的成果去谈加薪 / 换岗"]},"X":{"name":"探索开拓者","code":"XPL","slogan":"表面爱折腾，内心怕被困住","outer":"别人眼中的你：行动快、适应力强","inner":"只有你知道：你不是贪多，你是怕错过真正适合你的那一个","desc":"你靠好奇和行动取胜，适合变化快、需要试错的工作。","pros":["行动快，不怕试错","适应力强，换环境不慌","对新东西敏感"],"cons":["容易贪多，难聚焦","耐心不足，深度不够"],"jobs":["0-1 产品经理","商务拓展（BD）/大客户开拓","增长黑客/新渠道试水","创业项目负责人","独立顾问/多面手"],"plan":["30天：列 3 个想试的方向，各试 1 周","60天：砍掉 2 个，只留 1 个深耕","90天：用 1 个成果去换下一个机会"]}},"dimensions":{"L":"逻辑分析","S":"社交影响","C":"创造表达","E":"执行秩序","X":"探索冒险"},"maxima":{"L":24,"S":24,"C":24,"E":24,"X":24}}</script>
 <script>
 'use strict';
 const DATA=JSON.parse(document.getElementById('test-data').textContent);
 window.CareerCharacters={"LGC":"assets/characters/lgc.png","WRM":"assets/characters/wrm.png","CRT":"assets/characters/crt.png","STB":"assets/characters/stb.png","XPL":"assets/characters/xpl.png"};
+const SHARE_JOBS={
+  LGC:['数据分析','程序开发'],
+  WRM:['职业咨询','客户成功'],
+  CRT:['设计','内容策划'],
+  STB:['财务','项目管理'],
+  XPL:['产品管理','商务拓展'],
+};
+const AVATAR_CROP_SIZE=252;
+const AVATAR_CROPS={LGC:[151,33],WRM:[148,67],CRT:[166,51],STB:[157,20],XPL:[116,36]};
 const KEYS=Object.keys(DATA.dimensions), $=id=>document.getElementById(id);
 const questionCount=DATA.questions.length;
 document.querySelector('[role=progressbar]').setAttribute('aria-valuemax',questionCount);
@@ -43,8 +65,18 @@ function dualText(r){return `双核复合型：${DATA.types[r.key].name} × ${DA
 function showQuestion(){const q=DATA.questions[cursor];$('questionNo').textContent=String(cursor+1).padStart(2,'0');$('question').textContent=q.text;$('progressText').textContent=`第 ${cursor+1} / ${questionCount} 题`;$('progress').style.width=`${cursor/questionCount*100}%`;document.querySelector('[role=progressbar]').setAttribute('aria-valuenow',cursor);$('backBtn').hidden=cursor===0;$('options').replaceChildren();q.options.forEach((o,i)=>{const b=document.createElement('button');b.className='option';b.dataset.option=i;b.innerHTML=`<b>${'ABCD'[i]}</b><span></span>`;b.lastElementChild.textContent=o.text;b.onclick=()=>choose(i);$('options').append(b);});$('question').focus({preventScroll:true});}
 function choose(i){answers[cursor]=i;if(cursor<questionCount-1){cursor++;showQuestion();}else{result=classify(scoreAnswers(answers));$('quiz').hidden=true;$('finished').hidden=false;renderResult();}}
 function list(id,items){$(id).replaceChildren(...items.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));}
+function renderCardJobs(type){
+  const portrait=$('jobsAvatar');
+  const [x,y]=AVATAR_CROPS[type.code];
+  const percent=length=>`${length*100/AVATAR_CROP_SIZE}%`;
+  portrait.style.width=percent(600);
+  portrait.style.left=percent(-x);
+  portrait.style.top=percent(-y);
+  portrait.src=window.CareerCharacters[type.code];
+  list('shareJobs',SHARE_JOBS[type.code]);
+}
 function shareText(r){const t=DATA.types[r.key];return `测出来我是【${t.code} ${t.name}】：“${t.slogan}”——${t.inner}\n认识我的进来判一下准不准？评论区报出你的代码，@一个你觉得和我反差最大的朋友来测！`;}
-function renderResult(){const t=DATA.types[result.key];const character=$('resultCharacter');character.alt=t.name+'角色插画';character.src=window.CareerCharacters[t.code];for(const [id,v] of Object.entries({resultCode:t.code,resultName:t.name,resultSlogan:`“${t.slogan}”`,resultOuter:t.outer,resultInner:t.inner,match:result.match+'%',concentration:concentration(result)+'%',shareCopy:shareText(result),resultDesc:t.desc}))$(id).textContent=v;$('dualNote').hidden=!result.dual;$('dualNote').textContent=dualText(result);$('bars').replaceChildren();KEYS.forEach(k=>{const d=document.createElement('div');d.innerHTML=`<div class="bar-label"><span>${DATA.dimensions[k]}</span><span>${result.scores[k]} / ${DATA.maxima[k]}</span></div><div class="bar"><div style="width:${result.scores[k]/DATA.maxima[k]*100}%"></div></div>`;$('bars').append(d);});['pros','cons','jobs','plan'].forEach(k=>list(k,t[k]));$('copyStatus').textContent='';$('status').textContent='';openResult();}
+function renderResult(){const t=DATA.types[result.key];const character=$('resultCharacter');character.alt=t.name+'角色插画';character.src=window.CareerCharacters[t.code];renderCardJobs(t);for(const [id,v] of Object.entries({resultCode:t.code,resultName:t.name,resultSlogan:`“${t.slogan}”`,resultOuter:t.outer,resultInner:t.inner,match:result.match+'%',concentration:concentration(result)+'%',shareCopy:shareText(result),resultDesc:t.desc}))$(id).textContent=v;$('dualNote').hidden=!result.dual;$('dualNote').textContent=dualText(result);$('bars').replaceChildren();KEYS.forEach(k=>{const d=document.createElement('div');d.innerHTML=`<div class="bar-label"><span>${DATA.dimensions[k]}</span><span>${result.scores[k]} / ${DATA.maxima[k]}</span></div><div class="bar"><div style="width:${result.scores[k]/DATA.maxima[k]*100}%"></div></div>`;$('bars').append(d);});['pros','cons','jobs','plan'].forEach(k=>list(k,t[k]));$('copyStatus').textContent='';$('status').textContent='';openResult();}
 function openResult(){if(!$('resultModal').open)$('resultModal').showModal();$('resultModal').scrollTop=0;document.body.style.overflow='hidden';}
 function start(){answers=[];cursor=0;result=null;$('start').hidden=true;$('finished').hidden=true;$('quiz').hidden=false;showQuestion();}
 $('startBtn').onclick=start;$('backBtn').onclick=()=>{if(cursor>0){cursor--;answers.length=cursor;showQuestion();}};$('reopenBtn').onclick=openResult;$('closeBtn').onclick=()=>$('resultModal').close();$('resultModal').addEventListener('close',()=>document.body.style.overflow='');$('restartBtn').onclick=()=>{if(busy)return;$('resultModal').close();start();window.scrollTo(0,0);};
@@ -98,6 +130,31 @@ async function drawShareCard(r){
   let y=write(`“${t.slogan}”`,84,626,51,'#f7f5e9',700)+18;
   y=write(t.outer,84,y,34,'#e0e6d7')+15;
   write(t.inner,84,y,34,'#e0e6d7');
+
+  ctx.fillStyle='#c4d3b512';
+  ctx.strokeStyle='#c4d3b548';
+  ctx.beginPath();
+  ctx.roundRect(84,863,912,121,22);
+  ctx.fill();
+  ctx.stroke();
+  const [avatarX,avatarY]=AVATAR_CROPS[t.code];
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(146,924,44,0,Math.PI*2);
+  ctx.fillStyle='#354e40';
+  ctx.fill();
+  ctx.stroke();
+  ctx.clip();
+  ctx.drawImage(character,avatarX,avatarY,AVATAR_CROP_SIZE,AVATAR_CROP_SIZE,102,880,88,88);
+  ctx.restore();
+  write('适合的职业方向',220,911,27,'#c4d3b5');
+  write(SHARE_JOBS[t.code][0],220,953,36,'#f7f5e9',700);
+  write(SHARE_JOBS[t.code][1],610,953,36,'#f7f5e9',700);
+  ctx.strokeStyle='#e0e9b333';
+  ctx.beginPath();
+  ctx.moveTo(573,926);
+  ctx.lineTo(573,960);
+  ctx.stroke();
 
   ctx.beginPath();
   ctx.moveTo(84,1009);
