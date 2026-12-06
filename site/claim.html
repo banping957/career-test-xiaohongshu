@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>领取激活码 · 职业深度报告</title>
+  <style>
+    :root { --paper: #f5f1e8; --ink: #1a2e1f; --green: #2e6b4f; --muted: #536354; --line: #c9d1bf; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+    main { max-width: 560px; margin: auto; padding: clamp(24px, 6vw, 40px) 22px 56px; }
+    header { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 700; }
+    header span { color: var(--muted); }
+    h1 { margin: 30px 0 12px; font-size: clamp(30px, 7vw, 42px); line-height: 1.25; }
+    p { margin: 8px 0; color: var(--muted); }
+    form { margin-top: 26px; }
+    label { display: block; margin-bottom: 6px; font-weight: 700; }
+    input, button, .primary { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 12px; font: inherit; }
+    input { border: 1px solid #879584; background: #fffaf2; color: var(--ink); }
+    input[aria-invalid="true"] { border-color: #9b3930; }
+    button, .primary { display: block; text-align: center; cursor: pointer; }
+    .primary { border: 0; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; }
+    button:disabled { opacity: .65; cursor: wait; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    .hint, .status { font-size: 14px; }
+    .error { min-height: 1.65em; color: #9b3930; }
+    #issued { margin-top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: #edf0e1; }
+    #issued h2 { margin: 0 0 8px; font-size: 19px; }
+    #activation-code { min-height: 60px; font: 700 clamp(24px, 7vw, 34px)/1.25 ui-monospace, monospace; letter-spacing: .12em; }
+    #copy-code { margin-top: 10px; border: 1px solid #879584; background: transparent; color: var(--ink); }
+    #copy-status { min-height: 1.65em; }
+    #test-link { margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>CAREER / NOTES <span>职业深度报告</span></header>
+    <h1>领取测评激活码</h1>
+    <p>从小红书订单详情复制交易订单号。每个订单号只能领取一次，请保存领到的激活码。</p>
+    <form id="claim-form" method="post" novalidate>
+      <label for="order-no">交易订单号</label>
+      <input id="order-no" name="order_no" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="order-hint claim-error" required>
+      <p class="hint" id="order-hint">共 19 个字符，开头为 1 个大写英文字母，后接 18 位数字。</p>
+      <p class="error status" id="claim-error" role="alert"></p>
+      <button class="primary" id="claim-button" type="submit" disabled>领取激活码</button>
+      <noscript><p>请启用 JavaScript 后领取激活码。</p></noscript>
+    </form>
+    <section id="issued" aria-labelledby="issued-title" hidden>
+      <h2 id="issued-title">你的激活码</h2>
+      <input id="activation-code" aria-labelledby="issued-title" readonly>
+      <button id="copy-code" type="button">复制激活码</button>
+      <p class="status" id="copy-status" role="status"></p>
+      <p>复制激活码，点击下方按钮打开测评页，输入激活码开始答题。</p>
+      <a id="test-link" class="primary" href="http://111.231.55.60/career-test/">前往测评</a>
+    </section>
+  </main>
+  <script>
+    'use strict';
+    const form = document.getElementById('claim-form');
+    const orderInput = document.getElementById('order-no');
+    const claimButton = document.getElementById('claim-button');
+    const claimError = document.getElementById('claim-error');
+    const codeInput = document.getElementById('activation-code');
+    const orderFormat = /^[A-Z][0-9]{18}$/;
+    const codeFormat = /^[A-HJ-NP-Z2-9]{8}$/;
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (claimButton.disabled || form.hidden) return;
+      const order = orderInput.value;
+      claimError.textContent = '';
+      orderInput.removeAttribute('aria-invalid');
+      if (order.length !== 19) {
+        claimError.textContent = '交易订单号必须正好是 19 个字符。';
+      } else if (!orderFormat.test(order)) {
+        claimError.textContent = '交易订单号须以 1 个大写英文字母开头，后接 18 位数字。';
+      }
+      if (claimError.textContent) {
+        orderInput.setAttribute('aria-invalid', 'true');
+        orderInput.focus();
+        return;
+      }
+
+      claimButton.disabled = orderInput.readOnly = true;
+      claimButton.textContent = '正在领取…';
+      try {
+        const response = await fetch('api/claim', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ order_no: order }),
+        });
+        const payload = await response.json();
+        if (!response.ok || !codeFormat.test(payload.code)) {
+          claimError.textContent = payload.error || '领取未完成，请稍后重试。';
+          return;
+        }
+        codeInput.value = payload.code;
+        form.hidden = true;
+        document.getElementById('issued').hidden = false;
+        codeInput.focus();
+      } catch {
+        claimError.textContent = '暂时无法连接领码服务，请稍后重试。';
+      } finally {
+        claimButton.disabled = orderInput.readOnly = false;
+        claimButton.textContent = '领取激活码';
+      }
+    });
+    claimButton.disabled = false;
+
+    document.getElementById('copy-code').addEventListener('click', async () => {
+      const status = document.getElementById('copy-status');
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(codeInput.value);
+        } else {
+          codeInput.focus();
+          codeInput.select();
+          if (!document.execCommand('copy')) throw new Error('copy');
+        }
+        status.textContent = '已复制激活码。';
+      } catch {
+        codeInput.focus();
+        codeInput.select();
+        status.textContent = '请长按或选中激活码手动复制。';
+      }
+    });
+  </script>
+</body>
+</html>

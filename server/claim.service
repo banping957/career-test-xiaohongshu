@@ -1,0 +1,16 @@
+[Unit]
+Description=Career Test Activation Code API
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=career-test
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/career-test
+ExecStart=/usr/bin/python3 /opt/career-test/server/claim.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
