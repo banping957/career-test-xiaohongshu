@@ -44,7 +44,17 @@ function generate(data,r,character){
  y=76;text(t.code,22,y,67,green);y=98;text(t.name,22,y,29);y=116;para(`“${t.slogan}”`,17,166,22,9);y+=8;para(t.outer,12);y+=4;para(t.inner,12);y+=13;
  const concentration=Math.round(r.scores[r.key]/data.maxima[r.key]*100);
  doc.setFillColor(229,237,213);doc.roundedRect(22,y-7,166,30,3,3,'F');text(`匹配度 ${r.match}%`,30,y+5,17,green);text(`倾向集中度 ${concentration}%`,112,y+5,17,green);y+=39;para(t.desc,12);y+=9;
- if(r.dual){para(`双核复合型：${t.name} × ${second.name}。你的前两维倾向非常接近（仅差 ${r.gap} 分），说明你兼具两种工作风格，可结合两类优势理解自己。`,10);y+=5;}
+ if(r.dual){
+  let note=`双核复合型：${t.name} × ${second.name}。你的前两维倾向非常接近（仅差 ${r.gap} 分），说明你兼具两种工作风格，可结合两类优势理解自己。`;
+  if(r.gap===0){
+   const score=r.scores[r.key],topRatio=score/data.maxima[r.key];
+   const tied=keys.filter(k=>r.scores[k]/data.maxima[k]===topRatio);
+   note=tied.length>2
+    ? `最高分并列：${tied.map(k=>data.dimensions[k]).join('、')}在本次测评中得分相同。`
+    : `双核复合型：${t.name} × ${second.name}。你的前两维并列最高（各 ${score} 分），说明你兼具两种工作风格，可结合两类优势理解自己。`;
+  }
+  para(note,10);y+=5;
+ }
  para('这是一次基于日常选择的工作风格记录。倾向集中度为最高维得分占其可达上限的比例。匹配度为本测试展示指标，未经人群统计验证；不代表能力测量或就业概率。',9,166,22,5);
  begin('五维工作倾向','02 / 先看整体，再看差异');
  const cx=105,cy=106,R=37,coords=keys.map((k,i)=>{const a=-Math.PI/2+i*Math.PI*2/5;return [Math.cos(a),Math.sin(a)];});
